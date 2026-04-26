@@ -1,0 +1,5 @@
+dependencies:
+  lvgl/lvgl:
+    version: "^9.2.0"
+    rules:
+      - if: "target == esp32"
