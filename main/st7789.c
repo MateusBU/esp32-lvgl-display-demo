@@ -1,5 +1,5 @@
 /*
- * ST7789 driver — SPI + flush callback for LVGL
+ * ST7789 driver -- SPI + flush callback for LVGL
  * Hardware: ESP32-2432S028 (Cheap Yellow Display)
  */
 
@@ -14,7 +14,7 @@
 static const char *TAG = "ST7789";
 static spi_device_handle_t spi;
 
-/* ── ST7789 command set ───────────────────────────────────────── */
+/* -- ST7789 command set ----------------------------------------- */
 #define ST_SWRESET    0x01
 #define ST_SLPOUT     0x11
 #define ST_DISPON     0x29
@@ -35,7 +35,7 @@ static spi_device_handle_t spi;
 #define ST_PVGAMCTRL  0xE0
 #define ST_NVGAMCTRL  0xE1
 
-/* ── SPI helpers ──────────────────────────────────────────────── */
+/* -- SPI helpers ------------------------------------------------ */
 
 static void send_cmd(uint8_t cmd)
 {
@@ -54,7 +54,7 @@ static void send_data(const uint8_t *data, size_t len)
 
 static void send_byte(uint8_t d) { send_data(&d, 1); }
 
-/* ── Set active write window ──────────────────────────────────── */
+/* -- Set active write window ------------------------------------ */
 
 static void set_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
 {
@@ -71,11 +71,11 @@ static void set_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
     send_cmd(ST_RAMWR);
 }
 
-/* ── Public: hardware initialization ─────────────────────────── */
+/* -- Public: hardware initialization --------------------------- */
 
 void st7789_init(void)
 {
-    /* Backlight — force both possible pins HIGH */
+    /* Backlight -- force both possible pins HIGH */
     gpio_set_direction(PIN_BL_21, GPIO_MODE_OUTPUT); gpio_set_level(PIN_BL_21, 1);
     gpio_set_direction(PIN_BL_27, GPIO_MODE_OUTPUT); gpio_set_level(PIN_BL_27, 1);
 
@@ -83,14 +83,14 @@ void st7789_init(void)
     gpio_config_t io = { .pin_bit_mask = (1ULL << PIN_DC), .mode = GPIO_MODE_OUTPUT };
     gpio_config(&io);
 
-    /* SPI bus */
+    /* SPI bus -- MISO enabled on GPIO12 so XPT2046 touch can share the bus */
     spi_bus_config_t bus = {
         .mosi_io_num    = PIN_MOSI,
-        .miso_io_num    = -1,
+        .miso_io_num    = 12,        /* shared with XPT2046 touch controller */
         .sclk_io_num    = PIN_SCK,
         .quadwp_io_num  = -1,
         .quadhd_io_num  = -1,
-        .max_transfer_sz = DISP_W * DISP_H * 2, /* enough for a full frame */
+        .max_transfer_sz = DISP_W * DISP_H * 2,
     };
     spi_device_interface_config_t dev = {
         .clock_speed_hz = 40 * 1000 * 1000, /* 40 MHz */
@@ -136,7 +136,7 @@ void st7789_init(void)
     ESP_LOGI(TAG, "ST7789 initialized (%dx%d)", DISP_W, DISP_H);
 }
 
-/* ── Public: LVGL flush callback ──────────────────────────────── */
+/* -- Public: LVGL flush callback -------------------------------- */
 /*
  * LVGL calls this when a screen region has been rendered.
  * We set the window and DMA-transfer the pixel buffer to the display.
