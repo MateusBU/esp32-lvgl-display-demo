@@ -23,6 +23,18 @@ static const char *TAG = "UI";
 #define COLOR_PRIMARY_TEXT lv_color_hex(0xE3E3E3)
 #define COLOR_SECOND_TEXT lv_color_hex(0x8B949E)
 
+#define COLOR_CLOUDY_TEXT lv_color_hex(0xb3b3b3)
+#define COLOR_RAINY_TEXT lv_color_hex(0x1CC1DE)
+#define COLOR_SUNNY_TEXT lv_color_hex(0xffff00)
+#define COLOR_CLEAR_NIGHT_TEXT lv_color_hex(0x7700ff)
+#define COLOR_DEFAULT_WEATHER_TEXT lv_color_hex(0x97C459)
+
+#define COLOR_CLOUDY lv_color_hex(0x4f4f4f)
+#define COLOR_RAINY lv_color_hex(0x127382)
+#define COLOR_SUNNY lv_color_hex(0x7a7a00)
+#define COLOR_CLEAR_NIGHT lv_color_hex(0x270054)
+#define COLOR_DEFAULT_WEATHER lv_color_hex(0x005e00)
+
 #define dHEADER_HEIGHT_PX 20
 
 /* ===========================
@@ -113,10 +125,12 @@ static void weather_station_header(lv_obj_t *parent) {
 }
 
 static void weather_station_main_temperature(lv_obj_t *parent) {
+
     lv_obj_t * container_temperature = lv_obj_create(parent);
-    lv_obj_set_size(container_temperature, lv_pct(100), 80);
+    lv_obj_set_size(container_temperature, lv_pct(100), 120);
     lv_obj_align(container_temperature, LV_ALIGN_TOP_MID, 0, dHEADER_HEIGHT_PX);
     lv_obj_set_style_bg_opa(container_temperature, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(container_temperature, 5, 0);
     lv_obj_set_style_pad_all(container_temperature, 5, LV_PART_MAIN);
     lv_obj_clear_flag(container_temperature, LV_OBJ_FLAG_SCROLLABLE);
 
@@ -127,8 +141,27 @@ static void weather_station_main_temperature(lv_obj_t *parent) {
     lv_obj_set_style_text_color(label_temp, COLOR_PRIMARY_TEXT, 0);
     lv_obj_set_style_text_align(label_temp, LV_TEXT_ALIGN_LEFT, 0);
     lv_obj_set_style_bg_opa(label_temp, LV_OPA_TRANSP, 0);
-    lv_obj_align(label_temp, LV_ALIGN_LEFT_MID, 0, 0);
+    lv_obj_align(label_temp, LV_ALIGN_TOP_LEFT, 0, 0);
 
+    lv_obj_t *badge = lv_obj_create(container_temperature);
+    lv_obj_set_size(badge, 72, 20);
+    lv_obj_align(badge, LV_ALIGN_TOP_LEFT, 0, 50);
+    lv_obj_set_style_bg_color(badge, COLOR_DEFAULT_WEATHER, LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(badge, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_border_color(badge, COLOR_DEFAULT_WEATHER_TEXT, LV_PART_MAIN);
+    lv_obj_set_style_border_width(badge, 1, LV_PART_MAIN);
+    lv_obj_set_style_radius(badge, 4, LV_PART_MAIN);
+    lv_obj_set_style_pad_all(badge, 0, LV_PART_MAIN);
+    lv_obj_clear_flag(badge, LV_OBJ_FLAG_SCROLLABLE);
+
+
+    lv_obj_t *label_condition = lv_label_create(badge);
+    lv_label_set_text(label_condition, "CLEAR NIGHT");
+    lv_obj_set_style_text_font(label_condition, &lv_font_montserrat_10, LV_PART_MAIN);
+    lv_obj_set_style_text_color(label_condition, COLOR_DEFAULT_WEATHER_TEXT, 0);
+    lv_obj_set_style_text_align(label_condition, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_bg_opa(label_condition, LV_OPA_TRANSP, 0);
+    lv_obj_align(label_condition, LV_ALIGN_CENTER, 0, 0);
 }
 
 
