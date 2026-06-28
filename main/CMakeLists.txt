@@ -5,5 +5,6 @@ idf_component_register(
         "ui.c"
         "st7789.c"
         "touch.c"
+        "weather_station.c"
     INCLUDE_DIRS "."
 )
